@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Total Solar Eclipse · 12 August 2026 — Interactive Simulator</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header>
+  <div class="title">
+    <h1>🌑 Total Solar Eclipse — 12 August 2026</h1>
+    <p>Click anywhere on the map to see the eclipse from there. Press play to watch the Moon's shadow sweep across the Earth.</p>
+  </div>
+  <div class="facts">
+    <div><span id="fact-max">2m 18s</span><label>Max totality</label></div>
+    <div><span>17:46 UT</span><label>Greatest eclipse</label></div>
+    <div><span>Greenland · Iceland · Spain</span><label>Path of totality</label></div>
+  </div>
+</header>
+
+<main>
+  <section id="map-wrap">
+    <div id="map"></div>
+
+    <div id="timebar">
+      <button id="playBtn" title="Play / pause">▶</button>
+      <input type="range" id="timeSlider" min="0" max="1000" value="500" />
+      <div class="clock">
+        <strong id="clockUTC">--:--</strong> UT
+        <span id="clockLocal"></span>
+      </div>
+      <select id="speed" title="Animation speed">
+        <option value="60">1 min/s</option>
+        <option value="300" selected>5 min/s</option>
+        <option value="600">10 min/s</option>
+        <option value="1800">30 min/s</option>
+      </select>
+    </div>
+  </section>
+
+  <aside id="panel">
+    <div class="card" id="loc-card">
+      <h2>📍 <span id="loc-name">Pick a location</span></h2>
+      <div class="coords">
+        <label>Lat <input id="latIn" type="number" step="0.001" value="64.146"></label>
+        <label>Lon <input id="lonIn" type="number" step="0.001" value="-21.943"></label>
+        <button id="goBtn">Go</button>
+      </div>
+      <div class="quick">
+        <span>Quick picks:</span>
+        <button data-lat="70.07" data-lon="-27.29" data-name="E. Greenland (central line)">Greenland</button>
+        <button data-lat="64.894" data-lon="-23.714" data-name="Ólafsvík, Iceland">Ólafsvík</button>
+        <button data-lat="64.146" data-lon="-21.943" data-name="Reykjavík, Iceland">Reykjavík</button>
+        <button data-lat="43.362" data-lon="-5.849" data-name="Oviedo, Spain">Oviedo</button>
+        <button data-lat="41.649" data-lon="-0.889" data-name="Zaragoza, Spain">Zaragoza</button>
+        <button data-lat="42.812" data-lon="-1.646" data-name="Pamplona, Spain">Pamplona</button>
+        <button data-lat="39.570" data-lon="2.650" data-name="Palma, Mallorca">Palma</button>
+        <button data-lat="39.470" data-lon="-0.376" data-name="Valencia, Spain">Valencia</button>
+        <button data-lat="40.417" data-lon="-3.704" data-name="Madrid, Spain">Madrid</button>
+        <button data-lat="51.507" data-lon="-0.128" data-name="London, UK">London</button>
+        <button data-lat="51.752" data-lon="-1.258" data-name="Oxford, UK">Oxford</button>
+        <button data-lat="55.676" data-lon="12.568" data-name="Copenhagen, Denmark">Copenhagen</button>
+      </div>
+      <div class="best">
+        <span>★ Best totality sites — Spain
+          <label class="toggle"><input type="checkbox" id="bestToggle" checked> stars on map</label>
+        </span>
+        <div class="chiprow" id="bestChips"></div>
+      </div>
+    </div>
+
+    <div class="card" id="info-card">
+      <div id="verdict" class="verdict">Select a location to begin.</div>
+      <table id="circ">
+        <tbody>
+          <tr><th>Coverage of Sun</th><td id="r-obsc">—</td></tr>
+          <tr><th>Magnitude</th><td id="r-mag">—</td></tr>
+          <tr class="sep"><th>Partial begins (C1)</th><td id="r-c1">—</td></tr>
+          <tr class="hl"><th>Totality begins (C2)</th><td id="r-c2">—</td></tr>
+          <tr><th>Maximum eclipse</th><td id="r-max">—</td></tr>
+          <tr class="hl"><th>Totality ends (C3)</th><td id="r-c3">—</td></tr>
+          <tr><th>Partial ends (C4)</th><td id="r-c4">—</td></tr>
+          <tr class="sep"><th>Duration of totality</th><td id="r-dur">—</td></tr>
+          <tr><th>Sun altitude at max</th><td id="r-alt">—</td></tr>
+          <tr><th>Sun direction at max</th><td id="r-az">—</td></tr>
+        </tbody>
+      </table>
+      <div class="tzrow">
+        Times shown in
+        <select id="tz">
+          <option value="0" data-name="UTC">UTC</option>
+          <option value="0" data-name="GMT (Iceland)">Iceland (GMT +00)</option>
+          <option value="-2" data-name="−02 (E. Greenland)">E. Greenland (−02)</option>
+          <option value="2" data-name="CEST" selected>Central Europe (CEST +02)</option>
+          <option value="1" data-name="+01 (UK/Portugal)">UK / Portugal (+01)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="card" id="sky-card">
+      <h2>🌗 The view from here</h2>
+      <canvas id="sky" width="320" height="320"></canvas>
+      <input type="range" id="skySlider" min="0" max="1000" value="500" />
+      <div class="sky-meta">
+        <span id="sky-time">—</span>
+        <span id="sky-cov">—</span>
+      </div>
+      <p class="hint">Drag the slider to scrub through the eclipse as seen from the selected
+      location. Disk sizes & coverage are to scale; orientation is schematic.</p>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  Computed live from NASA/GSFC Besselian elements (F.&nbsp;Espenak) for the
+  <a href="https://eclipse.gsfc.nasa.gov/SEgoogle/SEgoogle2001/SE2026Aug12Tgoogle.html" target="_blank" rel="noopener">2026&nbsp;Aug&nbsp;12 eclipse</a>.
+  Overview reference: <a href="https://nationaleclipse.com/overviews/2026-total-solar-eclipse-overview.html" target="_blank" rel="noopener">nationaleclipse.com</a>.
+  Path & durations are computed approximations for education — verify critical plans against official sources.
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="eclipse.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
