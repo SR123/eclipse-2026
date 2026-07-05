@@ -247,6 +247,11 @@
   const BEST_SITES = [
     { n: 'Gormaz (Soria)',        la: 41.485, lo: -2.955, note: 'Top all-round: castle balcony, NW-facing, ~20% cloud odds' },
     { n: 'Calatañazor (Soria)',   la: 41.702, lo: -2.821, note: 'Open plateau, higher Sun than Aragón' },
+    { n: 'Soria (city)',          la: 41.7636, lo: -2.4649, rec: true, note: 'Provincial capital, full services; central line just south' },
+    { n: 'El Burgo de Osma (Soria)', la: 41.5875, lo: -3.0663, rec: true, note: 'Historic town, very near the central line' },
+    { n: 'Vinuesa (Soria)',       la: 41.9130, lo: -2.7747, rec: true, note: 'Pinares highlands north of Soria' },
+    { n: 'Medinaceli (Soria)',    la: 41.1736, lo: -2.4349, rec: true, note: 'Hilltop town with wide open western views' },
+    { n: 'Monte Valonsadero (Soria)', la: 41.7950, lo: -2.5140, rec: true, note: 'Open dehesa parkland NW of Soria city' },
     { n: 'Ariza (Zaragoza)',      la: 41.313, lo: -2.052, note: 'Official area, near centre line' },
     { n: 'Gallocanta (Zaragoza)', la: 40.983, lo: -1.503, note: 'Wide open plain, excellent clear-sky prospects' },
     { n: 'Calamocha (Teruel)',    la: 40.920, lo: -1.297, note: 'Official area, large flat old aerodrome' },
@@ -261,16 +266,20 @@
   BEST_SITES.forEach(s => {
     const c = Eclipse.localCircumstances(s.la, s.lo);
     const dur = c && c.isTotal ? fmtDur(c.totalityDurationSec) : '—';
-    const go = () => { selectLocation(s.la, s.lo, s.n); map.setView([s.la, s.lo], 9); };
+    const nameStar = s.n + (s.rec ? ' *' : '');
+    const recNote = s.rec ? 'Recommended place (newspaper pick) · ' : '';
+    const go = () => { selectLocation(s.la, s.lo, nameStar); map.setView([s.la, s.lo], 9); };
     L.marker([s.la, s.lo], {
-      icon: L.divIcon({ className: '', iconSize: [18, 18], iconAnchor: [9, 9], html: '<div class="site-star">★</div>' })
+      icon: L.divIcon({ className: '', iconSize: [18, 18], iconAnchor: [9, 9],
+        html: `<div class="site-star${s.rec ? ' rec' : ''}">★</div>` })
     }).addTo(bestLayer)
-      .bindTooltip(`★ <b>${s.n}</b> — ${dur} totality<br><span style="color:#8a96b4">${s.note}</span>`,
+      .bindTooltip(`★ <b>${nameStar}</b> — ${dur} totality<br><span style="color:#8a96b4">${recNote}${s.note}</span>`,
                    { direction: 'top', offset: [0, -6] })
       .on('click', go);
     const b = document.createElement('button');
-    b.textContent = s.n.replace(/\s*\(.*\)/, '');
-    b.title = `${s.note} · ${dur} totality`;
+    b.textContent = s.n.replace(/\s*\(.*\)/, '') + (s.rec ? ' *' : '');
+    if (s.rec) b.classList.add('rec');
+    b.title = `${recNote}${s.note} · ${dur} totality`;
     b.onclick = go;
     chipRow.appendChild(b);
   });

@@ -92,6 +92,10 @@ footer a{color:var(--partial)}
 .chiprow button:hover{border-color:var(--accent);background:#1c1607}
 .site-star{color:#ffce4d;font-size:16px;line-height:1;cursor:pointer;text-shadow:0 0 4px rgba(0,0,0,.9),0 0 6px rgba(255,200,70,.6);text-align:center}
 .site-star:hover{color:#fff2c8}
+.site-star.rec{color:#6ee7a8;text-shadow:0 0 4px rgba(0,0,0,.9),0 0 7px rgba(110,231,168,.7)}
+.chiprow button.rec{border-color:#3f7d5a;color:#c9f5dc}
+.chiprow button.rec:hover{border-color:#6ee7a8;background:#0f1c15}
+.best-note{font-size:10.5px;color:var(--muted);margin-top:7px}
 
 /* Sun-direction arrow (rotated to the Sun's azimuth) */
 .sunarrow{position:relative;width:0;height:0;transform-origin:center}
