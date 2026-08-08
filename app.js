@@ -253,6 +253,7 @@
     { n: 'Medinaceli (Soria)',    la: 41.1736, lo: -2.4349, rec: true, note: 'Hilltop town with wide open western views' },
     { n: 'Monte Valonsadero (Soria)', la: 41.7950, lo: -2.5140, rec: true, note: 'Open dehesa parkland NW of Soria city' },
     { n: 'Las Bardenas Reales (Navarra)', la: 42.2096, lo: -1.5151, rec: true, recLabel: 'Our recommended place', note: 'Near Castildetierra; protected natural park — verify eclipse-day access and restrictions' },
+    { n: 'Tudela (Navarra)',       la: 42.0639, lo: -1.6057, note: 'City base near Bardenas Reales; verify horizon, local access and forecast' },
     { n: 'Ariza (Zaragoza)',      la: 41.313, lo: -2.052, note: 'Official area, near centre line' },
     { n: 'Gallocanta (Zaragoza)', la: 40.983, lo: -1.503, note: 'Wide open plain, excellent clear-sky prospects' },
     { n: 'Calamocha (Teruel)',    la: 40.920, lo: -1.297, note: 'Official area, large flat old aerodrome' },
